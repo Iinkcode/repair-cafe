@@ -1,13 +1,69 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Repair Café</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demandes ouvertes · Repair Café</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/marketplace.css">
+  <script src="/js/navigation.js" defer></script>
+  <script src="/js/marketplace.js" defer></script>
 </head>
 <body>
-    <h1>Repair Café</h1>
-    <p>Application en cours de développement.</p>
-    <a href="/api/health">Vérifier le serveur</a>
+  <header id="site-header"></header>
+  <main class="container">
+    <h1>Demandes ouvertes</h1>
+    <form id="search" role="search">
+      <label class="query">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span class="sr-only">Objet ou panne</span>
+        <input type="search" id="recherche" placeholder="Quel objet voulez-vous réparer ?">
+      </label>
+      <label class="location">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span class="sr-only">Ville</span>
+        <select id="ville"><option value="">Toutes les villes</option></select>
+      </label>
+      <button class="btn btn-primary">Rechercher</button>
+    </form>
+    <div class="layout">
+      <aside aria-label="Filtrer les demandes">
+        <details id="filters" open>
+          <summary>Filtres</summary>
+          <div class="options">
+            <label>Catégorie<select class="field" id="categorie"><option value="">Toutes les catégories</option></select></label>
+            <label>Urgence<select class="field" id="urgence">
+              <option value="">Toutes les urgences</option>
+              <option value="URGENTE">Urgente</option>
+              <option value="NORMALE">Normale</option>
+              <option value="FAIBLE">Faible</option>
+            </select></label>
+            <label>Publié le<input class="field" type="date" id="date"></label>
+            <button type="button" id="reset">Réinitialiser les filtres</button>
+          </div>
+        </details>
+      </aside>
+      <section aria-label="Résultats">
+        <div class="toolbar">
+          <strong id="count" role="status"></strong>
+          <select id="tri" aria-label="Trier les demandes">
+            <option value="recent">Plus récentes</option>
+            <option value="ancien">Plus anciennes</option>
+            <option value="urgence">Urgence d’abord</option>
+          </select>
+        </div>
+        <div id="results"></div>
+        <nav id="pages" aria-label="Pages de résultats"></nav>
+        <p class="demo-note muted">Aperçu local · Données fictives</p>
+      </section>
+    </div>
+    <noscript>Activez JavaScript pour consulter les demandes.</noscript>
+  </main>
+  <footer id="site-footer"></footer>
+  <dialog id="preview" aria-labelledby="detail-title">
+    <h2 id="detail-title"></h2>
+    <p id="description"></p>
+    <form method="dialog"><button class="btn btn-primary">Fermer</button></form>
+  </dialog>
 </body>
 </html>
