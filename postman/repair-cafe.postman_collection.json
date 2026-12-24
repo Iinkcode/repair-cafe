@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "Repair Café API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "email",
+      "value": "youssef.test@example.com"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "id_reparateur",
+      "value": "21"
+    },
+    {
+      "key": "id_competence",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Test\",\n  \"prenom\": \"Demo\",\n  \"email\": \"nouveau.test@example.com\",\n  \"mot_de_passe\": \"{{password}}\",\n  \"role\": \"BENEFICIAIRE\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"mot_de_passe\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/auth/me"
+          },
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/api/auth/logout"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Utilisateurs",
+      "item": [
+        {
+          "name": "Mon profil",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/utilisateurs/me"
+          },
+          "response": []
+        },
+        {
+          "name": "Modifier profil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/utilisateurs/me",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Bennani\",\n  \"prenom\": \"Youssef\",\n  \"email\": \"{{email}}\",\n  \"telephone\": \"0623456789\",\n  \"biographie\": \"Réparation des ordinateurs\",\n  \"experience\": 3,\n  \"ville\": \"Rabat\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Profil public réparateur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/utilisateurs/reparateurs/{{id_reparateur}}"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Competences",
+      "item": [
+        {
+          "name": "Catalogue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/competences"
+          },
+          "response": []
+        },
+        {
+          "name": "Mes compétences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/competences/mes-competences"
+          },
+          "response": []
+        },
+        {
+          "name": "Ajouter compétence",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{base_url}}/api/competences",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id_competence\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Retirer compétence",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/competences/{{id_competence}}"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
