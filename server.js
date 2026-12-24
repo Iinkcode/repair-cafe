@@ -1,15 +1,55 @@
 require("dotenv").config();
 
 const express = require("express");
+const session = require("express-session");
 const path = require("path");
 const pool = require("./config/db");
+const authRoutes = require("./routes/auth.routes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+app.use(session({
+    name: "repair.sid",
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false,
+        sameSite: "lax",
+        maxAge: 60 * 60 * 1000
+    }
+}));
+
 app.use(express.static(path.join(__dirname, "public")));
+
+app.use("/api", (req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+});
+
+app.use("/api", (req, res, next) => {
+    const methods = ["POST", "PUT", "PATCH", "DELETE"];
+    const origin = req.get("Origin");
+
+    if (methods.includes(req.method) &&
+        origin &&
+        origin !== `http://localhost:${PORT}`) {
+        return res.status(403).json({
+            success: false,
+            message: "Origine non autorisée",
+            data: null
+        });
+    }
+
+    next();
+});
+
+app.use("/api/auth", authRoutes);
 
 app.get("/api/health", (req, res) => {
     res.json({
