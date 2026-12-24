@@ -5,7 +5,8 @@ const session = require("express-session");
 const path = require("path");
 const pool = require("./config/db");
 const authRoutes = require("./routes/auth.routes");
-
+const utilisateursRoutes = require("./routes/utilisateurs.routes");
+const competencesRoutes = require("./routes/competences.routes");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -50,7 +51,8 @@ app.use("/api", (req, res, next) => {
 });
 
 app.use("/api/auth", authRoutes);
-
+app.use("/api/utilisateurs", utilisateursRoutes);
+app.use("/api/competences", competencesRoutes);
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
