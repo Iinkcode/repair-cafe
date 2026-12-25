@@ -123,3 +123,53 @@
         flex-wrap: wrap;
     }
 }
+.repair-section {
+    margin-bottom: 24px;
+}
+
+.repair-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.repair-form .btn {
+    align-self: flex-start;
+}
+
+.competence-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.competence-item:last-child {
+    border-bottom: none;
+}
+
+.competence-item h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.btn-retirer {
+    border: 1px solid var(--danger);
+    color: var(--danger);
+}
+
+#competence-message:not(:empty) {
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+@media (max-width: 480px) {
+    .competence-item {
+        flex-wrap: wrap;
+    }
+}
