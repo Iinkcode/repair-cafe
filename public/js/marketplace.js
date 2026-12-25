@@ -141,10 +141,7 @@ byId("reset").addEventListener("click", () => {
   afficher();
 });
 
-document.querySelectorAll("#site-nav a").forEach(lien => {
-  lien.addEventListener("click", event => {
-    event.preventDefault();
-    ouvrir(lien.textContent, "Cette page sera disponible dans la prochaine version. Vous pouvez déjà parcourir les demandes de démonstration.");
-  });
+document.addEventListener("depot-indisponible", () => {
+  ouvrir("Déposer une demande", "Le formulaire de publication sera disponible à la prochaine étape.");
 });
 afficher();
