@@ -173,3 +173,51 @@
         flex-wrap: wrap;
     }
 }
+.proposition-item {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.proposition-item:last-child {
+    border-bottom: none;
+}
+
+.proposition-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.proposition-item p {
+    margin-top: 10px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.proposition-item .btn {
+    margin-top: 16px;
+}
+
+.repair-status.ACCEPTEE {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.repair-status.REFUSEE,
+.repair-status.RETIREE {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+#proposition-message:not(:empty) {
+    margin-bottom: 20px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+#titre-demande {
+    margin-top: 12px;
+}

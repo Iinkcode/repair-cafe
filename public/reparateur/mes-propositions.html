@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mes propositions - Repair Café</title>
+
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/reparateur.css">
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/navigation.js" defer></script>
+    <script src="/js/propositions.js" defer></script>
+</head>
+<body>
+
+    <header id="site-header"></header>
+
+    <main class="container">
+
+        <nav class="repair-nav">
+            <a href="/reparateur/dashboard.html">Tableau de bord</a>
+            <a href="/reparateur/competences.html">Compétences</a>
+            <a href="/reparateur/mes-propositions.html" class="active">
+                Propositions
+            </a>
+            <a href="/reparateur/disponibilites.html">Disponibilités</a>
+            <a href="/reparateur/mes-rendez-vous.html">Rendez-vous</a>
+        </nav>
+
+        <section class="repair-heading">
+            <div>
+                <h1>Mes propositions</h1>
+                <p class="muted">Suivez vos propositions de réparation.</p>
+            </div>
+
+            <a href="/" class="btn btn-primary">
+                Voir les demandes
+            </a>
+        </section>
+
+        <p id="proposition-message" role="status"></p>
+
+        <section id="section-proposition" class="card repair-section" hidden>
+
+            <h2>Envoyer une proposition</h2>
+
+            <p id="titre-demande" class="muted"></p>
+
+            <form id="form-proposition" class="repair-form">
+
+                <label for="message-proposition">
+                    Votre message
+                </label>
+
+                <textarea
+                    id="message-proposition"
+                    class="field"
+                    rows="5"
+                    placeholder="Expliquez comment vous pouvez aider..."
+                    required></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Envoyer la proposition
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="card repair-section">
+
+            <h2>Propositions envoyées</h2>
+
+            <div id="liste-propositions"></div>
+
+        </section>
+
+    </main>
+
+    <footer id="site-footer"></footer>
+
+</body>
+</html>
