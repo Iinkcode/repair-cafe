@@ -81,7 +81,7 @@
         if (user.role === "BENEFICIAIRE") {
           location.replace(query.has("depot") ? "/beneficiaire/nouvelle-demande.html" : "/beneficiaire/dashboard.html");
         } else {
-          location.replace("/");
+          location.replace("/reparateur/dashboard.html");
         }
       }
     } catch (error) {
