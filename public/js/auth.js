@@ -7,6 +7,10 @@
   const champs = form.elements;
   const query = new URLSearchParams(location.search);
 
+  if (query.has("depot")) {
+    const autrePage = document.querySelector(".switch a");
+    autrePage.href += "?depot=1";
+  }
   if (!inscription && query.has("inscrit")) {
     note.textContent = "Compte créé. Connectez-vous avec votre adresse e-mail et votre mot de passe.";
   } else if (query.has("depot")) {
@@ -68,13 +72,17 @@
       if (inscription) {
         await api("/api/auth/register", "POST", data);
         form.reset();
-        location.replace("/connexion.html?inscrit=1");
+        location.replace("/connexion.html?inscrit=1" + (query.has("depot") ? "&depot=1" : ""));
       } else {
         await api("/api/auth/login", "POST", data);
         const user = await utilisateurActuel();
         if (!user) throw new Error("Session introuvable. Autorisez les cookies et réessayez.");
         form.reset();
-        location.replace("/");
+        if (user.role === "BENEFICIAIRE") {
+          location.replace(query.has("depot") ? "/beneficiaire/nouvelle-demande.html" : "/beneficiaire/dashboard.html");
+        } else {
+          location.replace("/");
+        }
       }
     } catch (error) {
       erreur.textContent = error.message;

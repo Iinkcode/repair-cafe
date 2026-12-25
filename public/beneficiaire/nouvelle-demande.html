@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Déposer une demande · Repair Café</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/beneficiaire.css">
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/navigation.js"></script>
+  <script defer src="/js/beneficiaire.js"></script>
+  <script defer src="/js/demandes.js"></script>
+</head>
+<body class="espace" data-page="edition">
+  <header id="site-header"></header>
+  <main class="container">
+    <p id="chargement" role="status">Chargement…</p>
+    <p id="erreur" role="alert" tabindex="-1"></p>
+    <div id="contenu" hidden>
+      <p id="message" role="status"></p>
+      <a class="retour" href="/beneficiaire/mes-demandes.html">← Mes demandes</a>
+      <div class="edition">
+        <div>
+          <p class="rubrique">Réparation</p>
+          <h1 id="titre-form">Déposer une demande</h1>
+          <p class="conseil">Votre annonce sera publique. Décrivez la panne sans indiquer votre adresse exacte ni vos coordonnées.</p>
+        </div>
+        <form id="demande" method="post">
+          <label>Titre<input class="field" name="titre" required maxlength="160" placeholder="Ex. Frein arrière bloqué"></label>
+          <div class="duo">
+            <label>Objet<input class="field" name="nom_objet" required maxlength="100" placeholder="Ex. Vélo de ville"></label>
+            <label>Catégorie<select class="field" name="id_competence" required>
+              <option value="">Choisir une catégorie</option>
+            </select></label>
+          </div>
+          <p id="categorie-fixe" class="muted" hidden>Une proposition est en attente. La catégorie ne peut plus être modifiée.</p>
+          <label>Description de la panne<textarea class="field" rows="5" name="description_panne" required placeholder="Que se passe-t-il quand vous utilisez cet objet ?"></textarea></label>
+          <div class="duo">
+            <label>Ville<input class="field" name="ville" autocomplete="address-level2" required maxlength="100" placeholder="Ex. Rabat"></label>
+            <label>Urgence<select class="field" name="urgence" required>
+              <option value="FAIBLE">Faible</option>
+              <option value="NORMALE" selected>Normale</option>
+              <option value="URGENTE">Urgente</option>
+            </select></label>
+          </div>
+          <div class="actions">
+            <a href="/beneficiaire/mes-demandes.html" class="btn btn-secondary">Retour</a>
+            <button type="submit" class="btn btn-primary" disabled>Publier la demande</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <noscript>Activez JavaScript pour accéder à votre espace.</noscript>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

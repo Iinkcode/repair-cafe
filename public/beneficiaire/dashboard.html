@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon espace · Repair Café</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/beneficiaire.css">
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/navigation.js"></script>
+  <script defer src="/js/beneficiaire.js"></script>
+  <script defer src="/js/demandes.js"></script>
+</head>
+<body class="espace" data-page="tableau">
+  <header id="site-header"></header>
+  <main class="container">
+    <p id="chargement" role="status">Chargement…</p>
+    <p id="erreur" role="alert" tabindex="-1"></p>
+    <div id="contenu" hidden>
+      <p id="message" role="status"></p>
+      <div class="entete">
+        <div>
+          <p class="rubrique">Espace bénéficiaire</p>
+          <h1>Bonjour <span id="prenom"></span><span class="accent">.</span></h1>
+        </div>
+        <a class="btn btn-primary" href="/beneficiaire/nouvelle-demande.html">+ Déposer une demande</a>
+      </div>
+      <div class="stats">
+        <a href="/beneficiaire/mes-demandes.html?statut=OUVERTE">
+          <span>Demandes ouvertes</span><strong id="ouvertes">0</strong>
+        </a>
+        <a href="/beneficiaire/mes-demandes.html?statut=suivi">
+          <span>Attribuées ou en cours</span><strong id="suivi">0</strong>
+        </a>
+        <a href="/beneficiaire/mes-demandes.html?statut=CLOTUREE">
+          <span>Demandes clôturées</span><strong id="cloturees">0</strong>
+        </a>
+      </div>
+      <div class="ligne">
+        <h2>Dernières demandes</h2>
+        <a href="/beneficiaire/mes-demandes.html">Tout voir →</a>
+      </div>
+      <section id="liste" aria-label="Dernières demandes"></section>
+    </div>
+    <noscript>Activez JavaScript pour accéder à votre espace.</noscript>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

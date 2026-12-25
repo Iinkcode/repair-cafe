@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon profil · Repair Café</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/beneficiaire.css">
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/navigation.js"></script>
+  <script defer src="/js/beneficiaire.js"></script>
+  <script defer src="/js/demandes.js"></script>
+</head>
+<body class="espace" data-page="profil">
+  <header id="site-header"></header>
+  <main class="container">
+    <p id="chargement" role="status">Chargement…</p>
+    <p id="erreur" role="alert" tabindex="-1"></p>
+    <div id="contenu" hidden>
+      <p id="message" role="status"></p>
+      <a class="retour" id="retour" href="/">← Accueil</a>
+      <div class="edition">
+        <div>
+          <p class="rubrique" id="role"></p>
+          <h1>Mon profil</h1>
+          <p class="conseil" id="info-profil">Cette adresse e-mail sert à vous connecter.</p>
+        </div>
+        <form id="profil" method="post">
+          <div class="duo">
+            <label>Prénom<input class="field" name="prenom" autocomplete="given-name" required maxlength="80"></label>
+            <label>Nom<input class="field" name="nom" autocomplete="family-name" required maxlength="80"></label>
+          </div>
+          <label>Adresse e-mail<input class="field" name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label>Téléphone (facultatif)<input class="field" name="telephone" type="tel" autocomplete="tel" maxlength="20"></label>
+          <fieldset id="reparateur" hidden disabled>
+            <legend>Profil public</legend>
+            <div class="duo">
+              <label>Ville<input class="field" name="ville" maxlength="100"></label>
+              <label>Années d’expérience<input class="field" name="experience" type="number" step="1" min="0"></label>
+            </div>
+            <label>Biographie<textarea class="field" name="biographie" rows="4"></textarea></label>
+          </fieldset>
+          <div class="actions"><button type="submit" class="btn btn-primary" disabled>Enregistrer les modifications</button></div>
+        </form>
+      </div>
+    </div>
+    <noscript>Activez JavaScript pour accéder à votre espace.</noscript>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes demandes · Repair Café</title>
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/beneficiaire.css">
+  <script defer src="/js/api.js"></script>
+  <script defer src="/js/navigation.js"></script>
+  <script defer src="/js/beneficiaire.js"></script>
+  <script defer src="/js/demandes.js"></script>
+</head>
+<body class="espace" data-page="liste">
+  <header id="site-header"></header>
+  <main class="container">
+    <p id="chargement" role="status">Chargement…</p>
+    <p id="erreur" role="alert" tabindex="-1"></p>
+    <div id="contenu" hidden>
+      <p id="message" role="status"></p>
+      <div class="entete">
+        <div>
+          <a class="retour" href="/beneficiaire/dashboard.html">← Mon espace</a>
+          <h1>Mes demandes</h1>
+        </div>
+        <a class="btn btn-primary" href="/beneficiaire/nouvelle-demande.html">+ Déposer une demande</a>
+      </div>
+      <div class="ligne">
+        <strong id="nombre" role="status"></strong>
+        <select class="field" id="statut" aria-label="Filtrer par statut">
+          <option value="">Tous les statuts</option>
+          <option value="OUVERTE">Ouvertes</option>
+          <option value="suivi">Attribuées ou en cours</option>
+          <option value="ATTRIBUEE">Attribuées</option>
+          <option value="EN_COURS">En cours</option>
+          <option value="CLOTUREE">Clôturées</option>
+          <option value="ANNULEE">Annulées</option>
+        </select>
+      </div>
+      <section id="liste" aria-label="Mes demandes"></section>
+      <dialog id="confirmation" aria-labelledby="titre-confirmation">
+        <h2 id="titre-confirmation">Annuler cette demande ?</h2>
+        <p id="detail-confirmation"></p>
+        <p id="erreur-annulation" role="alert"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="garder">La conserver</button>
+          <button type="button" class="btn btn-primary" id="confirmer">Confirmer l’annulation</button>
+        </div>
+      </dialog>
+    </div>
+    <noscript>Activez JavaScript pour accéder à votre espace.</noscript>
+  </main>
+  <footer id="site-footer"></footer>
+</body>
+</html>

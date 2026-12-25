@@ -101,3 +101,32 @@ const data = await api("/api/competences");
 6. Recommencer avec « Réparer » et une autre adresse. Le menu indique Réparateur et masque le dépôt de demande.
 
 Le serveur utilise des sessions en mémoire. Un redémarrage peut donc demander une nouvelle connexion.
+
+## Jour 3 · Espace bénéficiaire, A3.1 à A3.3
+
+Branche prévue `feature/beneficiary`. Cette étape utilise le raccordement des demandes du jour 2. Aucun changement de server.js, des comptes MySQL ou du schéma.
+
+- A3.1 ajoute le tableau de bord, les compteurs par statut, les quatre demandes les plus récentes et le profil. Le profil utilise GET et PUT /api/utilisateurs/me. Seuls les réparateurs disposent des champs ville, biographie et expérience.
+- A3.2 publie une demande depuis /beneficiaire/nouvelle-demande.html. Le serveur fixe le bénéficiaire à partir de la session, la date UTC et le statut OUVERTE. Le navigateur envoie les six champs du contrat SaisieDemande.
+- A3.3 liste les demandes et gère le filtre par statut. Le formulaire de création sert aussi à la modification avec le paramètre id. Le serveur vérifie le rôle, le propriétaire et l’état de la demande à chaque écriture. La catégorie reste fixe tant qu’une proposition est en attente.
+
+| Route ajoutée | Effet | Succès |
+| --- | --- | --- |
+| POST /api/demandes | Création | 201 avec data.demande |
+| PUT /api/demandes/:id | Mise à jour des six champs de la demande | 200 avec data.demande |
+| PATCH /api/demandes/:id/annuler | Annulation après confirmation, corps JSON vide {} | 200 avec data.demande |
+
+L’annulation conserve la demande et les propositions. La demande passe à ANNULEE et les propositions EN_ATTENTE deviennent REFUSEE dans la même transaction. Les autres statuts de proposition restent intacts. Le contrôle par identifiant sur une demande existante appartenant à un autre compte renvoie 403. Une demande déjà fermée renvoie 409 en modification ou annulation.
+
+### Vérification pour la vidéo
+
+1. Se connecter avec son compte bénéficiaire puis ouvrir Mon profil. Enregistrer une modification et contrôler son maintien après actualisation.
+2. Sur Mon espace, publier une demande de test facilement identifiable. Vérifier son apparition dans Mes demandes et sur l’accueil public.
+3. Dans Mes demandes, modifier le titre et vérifier la mise à jour après actualisation.
+4. Essayer de l’annuler puis cliquer sur La conserver. Vérifier que la demande reste ouverte.
+5. Annuler uniquement cette demande de test. Vérifier qu’elle reste visible sous Annulées, sans les actions d’édition, et qu’elle a disparu du catalogue public.
+6. Si les autres données de B sont intactes, relancer node --test tests/marketplace.test.js après cette annulation. Le test du jour 2 suppose exactement quatorze demandes ouvertes.
+
+### Message pour B
+
+A3.1 à A3.3 sur feature/beneficiary ajoutent les trois écritures de demandes et le profil commun. La liste publique, le détail et Mes demandes conservent leurs formats. Une annulation refuse les propositions en attente. Pour coordonner les écritures concurrentes, commencer par verrouiller la demande dans les transactions de proposition puis vérifier qu’elle est toujours ouverte. A4 gérera l’acceptation et le refus explicites. A3.4 attend la confirmation du format de GET /api/propositions/demande/:id et les données de profil public de GET /api/utilisateurs/reparateurs/:id.
