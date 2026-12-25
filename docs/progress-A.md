@@ -63,3 +63,41 @@ Exemple de réutilisation dans un formulaire.
 - Dans marketplace.js, retirer le bloc temporaire qui intercepte les clics sur `#site-nav a` à mesure que les pages deviennent disponibles. Ces liens affichent actuellement un message d’indisponibilité sur la page d’accueil.
 - Remplacer les données locales par les réponses JSON de GET /api/demandes et GET /api/competences. Remplacer les identifiants fictifs par ceux fournis par MySQL. Les pages de détail, l’authentification et la publication restent à intégrer.
 - B valide le comportement après inscription, le format des dates et la réponse en session anonyme. Aucun fichier serveur ou SQL n’est inclus dans cette étape.
+
+## A2.1 et A2.2 · Inscription et session
+
+Branche prévue `feature/auth-ui`. Ces changements remplacent la navigation de démonstration décrite dans la section A1.2. Les données de la liste de demandes restent fictives jusqu’à A2.3 et A2.4.
+
+### Comment les fichiers fonctionnent ensemble
+
+- `public/inscription.html` et `public/connexion.html` contiennent les formulaires. Leurs styles noirs et rouges sont limités à `public/css/auth.css`.
+- `public/js/auth.js` vérifie les valeurs, prépare les champs du contrôleur et envoie le formulaire. Le mot de passe de confirmation reste dans le navigateur. Après création du compte, la connexion est manuelle.
+- `public/js/api.js` contient la fonction commune `api(url, method, data)`. Elle renvoie directement la valeur de data ou déclenche une erreur avec message et statut HTTP. `utilisateurActuel()` renvoie un utilisateur ou null. Le cookie de session est géré par le navigateur.
+- `public/js/navigation.js` affiche le prénom et le rôle à partir de la session sur le serveur. Il propose également la déconnexion.
+- `public/index.html` charge api.js avant navigation.js. `public/js/marketplace.js` laisse les liens de connexion et d’inscription s’ouvrir. Le dépôt d’une demande demeure réservé au jour 3.
+
+### À transmettre à B
+
+A2.1 et A2.2 utilisent les routes existantes POST /api/auth/register, POST /api/auth/login, GET /api/auth/me et POST /api/auth/logout. Le backend et la base n’ont pas été modifiés. Pour obtenir le menu de session sur les pages du réparateur, ajouter ces deux scripts dans cet ordre dans head avec les emplacements habituels site-header et site-footer.
+
+```html
+<script src="/js/api.js" defer></script>
+<script src="/js/navigation.js" defer></script>
+```
+
+Exemple de lecture du catalogue avec la fonction commune, dans une fonction async.
+
+```js
+const data = await api("/api/competences");
+```
+
+### Vérifications à effectuer sur le serveur local
+
+1. Ouvrir http://localhost:3000/inscription.html et créer un compte « Faire réparer » avec une nouvelle adresse de test. Vérifier la redirection vers la connexion.
+2. Essayer de créer un second compte avec la même adresse. L’erreur de doublon doit rester visible.
+3. Vérifier qu’une mauvaise confirmation empêche l’envoi et qu’un mot de passe erroné à la connexion affiche un message.
+4. Se connecter puis actualiser l’accueil. Le prénom et le rôle Bénéficiaire doivent rester visibles. La route /api/auth/me doit renvoyer le même utilisateur.
+5. Se déconnecter. Vérifier que /api/auth/me renvoie data.utilisateur à null.
+6. Recommencer avec « Réparer » et une autre adresse. Le menu indique Réparateur et masque le dépôt de demande.
+
+Le serveur utilise des sessions en mémoire. Un redémarrage peut donc demander une nouvelle connexion.
