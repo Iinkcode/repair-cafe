@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Compte rendu - Repair Café</title>
+
+    <link rel="stylesheet" href="/css/global.css">
+    <link rel="stylesheet" href="/css/reparateur.css">
+
+    <script src="/js/api.js" defer></script>
+    <script src="/js/navigation.js" defer></script>
+    <script src="/js/rapports.js" defer></script>
+
+</head>
+<body>
+
+    <header id="site-header"></header>
+
+    <main class="container">
+
+        <section class="repair-heading">
+
+            <div>
+                <h1>Compte rendu de réparation</h1>
+                <p id="rapport-titre" class="muted"></p>
+            </div>
+
+            <a href="/reparateur/mes-rendez-vous.html"
+               class="btn btn-secondary">
+                Retour
+            </a>
+
+        </section>
+
+        <p id="rapport-message" role="status"></p>
+
+        <section class="card repair-section" id="section-rapport" hidden>
+
+            <form id="form-rapport" class="repair-form">
+
+                <label for="diagnostic">
+                    Diagnostic et intervention réalisée
+                </label>
+
+                <textarea
+                    id="diagnostic"
+                    class="field"
+                    placeholder="Décrivez la panne et la réparation effectuée..."
+                    rows="7"
+                    required></textarea>
+
+                <label for="resultat">Résultat</label>
+
+                <select id="resultat" class="field" required>
+
+                    <option value="">Sélectionner le résultat</option>
+                    <option value="REPARE">Réparé</option>
+                    <option value="IRREPARABLE">Irréparable</option>
+                    <option value="A_REVOIR">À revoir</option>
+
+                </select>
+
+                <button type="submit" class="btn btn-primary">
+                    Enregistrer le compte rendu
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer id="site-footer"></footer>
+
+</body>
+</html>
