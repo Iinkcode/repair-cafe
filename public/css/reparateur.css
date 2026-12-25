@@ -1,0 +1,125 @@
+.repair-nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 32px;
+}
+
+.repair-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 12px 0;
+    font-weight: 600;
+}
+
+.repair-nav a.active {
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+}
+
+.repair-nav a:hover {
+    color: var(--primary);
+}
+
+.repair-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.repair-heading p {
+    margin-top: 10px;
+}
+
+.repair-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.stat-card {
+    border-top: 3px solid var(--primary);
+    min-height: 140px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 38px;
+    margin-top: 12px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.repair-rdv {
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.repair-rdv h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.repair-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.repair-status.CONFIRME,
+.repair-status.TERMINE {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.repair-status.EN_ATTENTE {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.repair-status.REFUSE,
+.repair-status.ANNULE {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 780px) {
+    .repair-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .repair-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .repair-rdv {
+        flex-wrap: wrap;
+    }
+}

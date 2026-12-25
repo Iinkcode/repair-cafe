@@ -57,6 +57,7 @@ app.use("/api/demandes", require("./routes/demandes.routes"));
 app.use("/api/propositions", require("./routes/propositions.routes"));
 app.use("/api/creneaux", require("./routes/creneaux.routes"));
 app.use("/api/rendez-vous", require("./routes/rendezvous.routes"));
+app.use("/api/reparateurs/dashboard", require("./routes/dashboard.routes"));
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
