@@ -123,3 +123,24 @@
   .espace .entete .btn { width: 100%; }
   .espace dialog { padding: 20px; }
 }
+
+.raccourcis { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 20px; }
+.raccourcis a { text-decoration: none; padding-block: 6px; }
+.raccourcis a:hover { text-decoration: underline; }
+.espace .raccourcis a[aria-current] { color: var(--text); border-bottom: 2px solid var(--primary); }
+.parcours { max-width: 880px; overflow-wrap: anywhere; }
+.parcours #chargement, .parcours #erreur:not(:empty), .parcours #message:not(:empty), #suivi { margin-top: 24px; }
+#suivi article, #suivi details[open] { display: grid; gap: 12px; }
+#suivi article { border-top: 1px solid var(--border); padding-block: 24px; }
+#suivi > h2, #suivi > p { margin: 24px 0 16px; }
+#suivi h3 { font-size: 19px; }
+#suivi summary { cursor: pointer; color: var(--accent); width: fit-content; }
+#suivi details p { margin-top: 8px; }
+#suivi .actions { justify-content: flex-start; }
+#suivi .texte { white-space: pre-wrap; }
+#suivi .horaire { font-weight: 600; }
+#suivi .etat { color: var(--muted); }
+#suivi .EN_ATTENTE { color: #ffd191; }
+#suivi .CONFIRME, #suivi .ACCEPTEE { color: #8cddb4; }
+#suivi .creneau { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 14px; }
+#suivi .ligne { margin: 0; }

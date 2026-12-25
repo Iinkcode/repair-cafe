@@ -2,8 +2,8 @@
 #search {
   gap: 12px;
   padding: 8px;
-  border: 1px solid #c7d0e0;
-  box-shadow: 0 3px 8px #152e6609;
+  border: 1px solid var(--border);
+  background: var(--background);
   border-radius: 14px;
   margin-block: 26px 38px;
 }
@@ -15,14 +15,22 @@
 .query svg, .location svg, .query input::placeholder { color: var(--muted); }
 .location { width: 245px; border-left: 1px solid var(--border); }
 #search .btn { padding-inline: 26px; min-height: 48px; }
-.layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 40px; }
-aside { padding-right: 28px; border-right: 1px solid var(--border); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+#filtre-perso { display: flex; align-items: center; min-height: 44px; }
+#mes-competences { accent-color: var(--primary); }
+@media (min-width: 861px) {
+  #search { margin-bottom: 12px; }
+  #filters .options { display: flex; align-items: end; flex-wrap: wrap; margin-top: 4px; gap: 16px; }
+  .options label { flex: 1 1 155px; }
+  #erreur-catalogue { flex-basis: 100%; }
+  #reset { min-height: 44px; }
+}
 summary { font-size: 18px; font-weight: 700; cursor: pointer; padding-block: 10px; }
-summary::marker { color: var(--primary); font-size: 13px; }
+summary::marker { color: var(--accent); font-size: 13px; }
 .options { display: grid; gap: 20px; margin-top: 16px; }
 .options label { display: grid; gap: 7px; font-weight: 600; font-size: 14px; min-width: 0; }
 .options .field { font: 400 15px var(--font); color: var(--muted); min-width: 0; }
-#reset { color: var(--primary); font-size: 14px; font-weight: 600; text-align: left; min-height: 36px; }
+#reset { color: var(--accent); font-size: 14px; font-weight: 600; text-align: left; min-height: 36px; }
 #reset:hover { text-decoration: underline; }
 .toolbar { justify-content: space-between; min-height: 49px; padding-bottom: 7px; }
 .toolbar strong { font-size: 18px; }
@@ -30,26 +38,25 @@ summary::marker { color: var(--primary); font-size: 13px; }
 #results { border-top: 1px solid var(--border); }
 .result { width: 100%; padding: 21px 4px; gap: 16px; border-bottom: 1px solid var(--border); text-align: left; }
 .result:hover { background: var(--background); }
-.result:hover .title { color: var(--primary); }
-.symbol { width: 50px; height: 50px; background: var(--primary-soft); color: var(--primary); justify-content: center; flex: none; border-radius: 12px; }
+.result:hover .title { color: var(--accent); }
+.symbol { width: 50px; height: 50px; background: var(--primary-soft); color: var(--accent); justify-content: center; flex: none; border-radius: 12px; }
 .symbol svg { width: 27px; height: 27px; }
 .info { flex: 1; min-width: 0; }
 .title { font-size: 17px; font-weight: 700; letter-spacing: -.3px; overflow-wrap: anywhere; }
 .meta { display: block; font-size: 13px; color: var(--muted); margin-top: 3px; }
-.urgent { display: inline-block; border-radius: 6px; background: #fff0df; color: #a03f0b; font-size: 12px; font-weight: 600; padding: 3px 7px; margin-left: 8px; vertical-align: middle; }
+.urgent { display: inline-block; border-radius: 6px; background: #372417; color: #ffc28a; font-size: 12px; font-weight: 600; padding: 3px 7px; margin-left: 8px; vertical-align: middle; }
 .place { width: 19%; gap: 6px; }
-.place, .offers { font-size: 14px; color: #36445c; }
+.place, .offers { font-size: 14px; color: var(--muted); }
 .place svg { width: 17px; height: 17px; }
 .offers { width: 118px; }
-.result > svg { color: var(--primary); }
+.result > svg { color: var(--accent); }
 #pages { justify-content: center; gap: 8px; margin-top: 24px; }
 #pages button { min-width: 42px; min-height: 42px; padding: 8px; border-radius: 8px; border: 1px solid var(--border); }
-#pages button[aria-current] { color: white; border-color: var(--primary); background: var(--primary); }
+#pages button[aria-current] { color: white; border-color: var(--accent); background: var(--primary); }
 .demo-note { font-size: 13px; text-align: center; margin-top: 18px; }
 .empty { padding: 38px 8px; }
 @media (max-width: 1020px) {
-  .layout { grid-template-columns: 210px minmax(0, 1fr); gap: 20px; }
-  aside { padding-right: 16px; }
+
   .result { gap: 10px; }
   .urgent { display: table; margin: 4px 0; }
   .offers { width: 100px; }
