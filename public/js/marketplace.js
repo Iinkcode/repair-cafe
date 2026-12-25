@@ -178,10 +178,6 @@ byId("reset").addEventListener("click", () => {
   afficher();
 });
 byId("retry").addEventListener("click", () => afficher());
-document.addEventListener("depot-indisponible", () => {
-  ouvrir("Déposer une demande", "Le formulaire de publication sera disponible à la prochaine étape.");
-});
-
 byId("mes-competences").checked = false;
 utilisateurActuel().then(user => {
   byId("filtre-perso").hidden = user?.role !== "REPARATEUR";

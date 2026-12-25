@@ -160,4 +160,109 @@ async function detail(req, res) {
     }
 }
 
-module.exports = { lister, mesDemandes, detail };
+function lireFormulaire(body) {
+    if (!body || typeof body !== "object") return null;
+    const champs = ["titre", "nom_objet", "description_panne", "ville"];
+    if (champs.some(cle => typeof body[cle] !== "string" || !body[cle].trim())) return null;
+    const [titre, objet, description, ville] = champs.map(cle => body[cle].trim());
+
+    if (titre.length > 160 || objet.length > 100 || ville.length > 100 ||
+        Buffer.byteLength(description, "utf8") > 65535) return null;
+    if (!["FAIBLE", "NORMALE", "URGENTE"].includes(body.urgence)) return null;
+    const competence = body.id_competence;
+    if (!["number", "string"].includes(typeof competence) || !entier(String(competence))) return null;
+
+    return [titre, objet, description, ville, body.urgence, Number(competence)];
+}
+
+async function enregistrer(req, res, action) {
+    const auteur = req.session.utilisateur.id_utilisateur;
+    let id = null;
+    if (action !== "creer") {
+        if (!entier(req.params.id)) return erreur(res, 400, "Identifiant invalide.");
+        id = Number(req.params.id);
+    }
+    const valeurs = action === "annuler" ? null : lireFormulaire(req.body);
+    if (action !== "annuler" && !valeurs) {
+        return erreur(res, 400, "Vérifiez les champs de la demande, la catégorie et le niveau d’urgence.");
+    }
+
+    let db;
+    try {
+        db = await pool.getConnection();
+        await db.beginTransaction();
+        if (id !== null) {
+            const [lignes] = await db.execute(
+                "SELECT id_beneficiaire, statut, id_competence FROM demande WHERE id_demande = ? FOR UPDATE",
+                [id]
+            );
+            const demande = lignes[0];
+            if (!demande || demande.id_beneficiaire !== auteur) {
+                await db.rollback();
+                return erreur(res, demande ? 403 : 404, "Cette demande ne vous est pas accessible.");
+            }
+            if (demande.statut !== "OUVERTE") {
+                await db.rollback();
+                return erreur(res, 409, "Cette demande n’est plus ouverte.");
+            }
+            if (action === "modifier" && demande.id_competence !== valeurs[5]) {
+                const [propositions] = await db.execute(
+                    "SELECT id_proposition FROM proposition WHERE id_demande = ? AND statut = 'EN_ATTENTE' LIMIT 1 FOR UPDATE",
+                    [id]
+                );
+                if (propositions.length) {
+                    await db.rollback();
+                    return erreur(res, 409, "Une proposition est en attente. Conservez la catégorie actuelle.");
+                }
+            }
+        }
+
+        if (action === "creer") {
+            const [resultat] = await db.execute(
+                `INSERT INTO demande (titre, nom_objet, description_panne, ville, urgence,
+                    id_competence, id_beneficiaire, statut, date_publication)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, 'OUVERTE', UTC_TIMESTAMP())`,
+                [...valeurs, auteur]
+            );
+            id = resultat.insertId;
+        } else if (action === "modifier") {
+            await db.execute(
+                `UPDATE demande SET titre = ?, nom_objet = ?, description_panne = ?,
+                    ville = ?, urgence = ?, id_competence = ? WHERE id_demande = ?`,
+                [...valeurs, id]
+            );
+        } else {
+            await db.execute("UPDATE demande SET statut = 'ANNULEE' WHERE id_demande = ?", [id]);
+            await db.execute(
+                "UPDATE proposition SET statut = 'REFUSEE' WHERE id_demande = ? AND statut = 'EN_ATTENTE'",
+                [id]
+            );
+        }
+
+        const [lignes] = await db.execute(colonnes + " WHERE d.id_demande = ?", [id]);
+        await db.commit();
+        const messages = { creer: "Demande publiée", modifier: "Demande modifiée", annuler: "Demande annulée" };
+        return res.status(action === "creer" ? 201 : 200).json({
+            success: true, message: messages[action], data: { demande: lignes[0] }
+        });
+    } catch (e) {
+        if (db) await db.rollback().catch(() => {});
+        if (e.code === "ER_NO_REFERENCED_ROW_2") {
+            return erreur(res, 400, "Catégorie ou compte introuvable.");
+        }
+        if (e.code === "ER_LOCK_DEADLOCK" || e.code === "ER_LOCK_WAIT_TIMEOUT") {
+            return erreur(res, 409, "La demande est en cours de modification. Réessayez.");
+        }
+        console.error("Erreur d’écriture des demandes", e.code || e.name);
+        return erreur(res, 500, "Impossible d’enregistrer cette opération.");
+    } finally {
+        if (db) db.release();
+    }
+}
+
+module.exports = {
+    lister, mesDemandes, detail,
+    creer: (req, res) => enregistrer(req, res, "creer"),
+    modifier: (req, res) => enregistrer(req, res, "modifier"),
+    annuler: (req, res) => enregistrer(req, res, "annuler")
+};

@@ -59,16 +59,26 @@
 
   function connecter(user) {
     const beneficiaire = user.role === "BENEFICIAIRE";
-    const identite = document.createElement("span");
-    identite.textContent = user.prenom + " · " + (beneficiaire ? "Bénéficiaire" : "Réparateur");
-    nav.replaceChildren(identite);
-    if (beneficiaire && document.querySelector("#results")) {
-      const publier = document.createElement("button");
-      publier.className = "btn btn-primary";
-      publier.textContent = "Déposer une demande";
-      publier.addEventListener("click", () => document.dispatchEvent(new Event("depot-indisponible")));
-      nav.append(publier);
+    nav.replaceChildren();
+    function lien(titre, url, classe = "") {
+      const a = document.createElement("a");
+      a.textContent = titre;
+      a.href = url;
+      a.className = classe;
+      if (location.pathname === url) a.setAttribute("aria-current", "page");
+      nav.append(a);
     }
+    if (beneficiaire) {
+      lien("Mon espace", "/beneficiaire/dashboard.html");
+      if (document.querySelector("#results")) {
+        lien("Déposer une demande", "/beneficiaire/nouvelle-demande.html", "btn btn-primary");
+      } else {
+        lien("Mes demandes", "/beneficiaire/mes-demandes.html");
+      }
+    } else {
+      lien("Demandes ouvertes", "/");
+    }
+    lien("Mon profil", "/profil.html");
     const logout = document.createElement("button");
     logout.className = "btn btn-secondary";
     logout.textContent = "Déconnexion";
