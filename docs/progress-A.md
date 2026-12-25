@@ -130,3 +130,21 @@ L’annulation conserve la demande et les propositions. La demande passe à ANNU
 ### Message pour B
 
 A3.1 à A3.3 sur feature/beneficiary ajoutent les trois écritures de demandes et le profil commun. La liste publique, le détail et Mes demandes conservent leurs formats. Une annulation refuse les propositions en attente. Pour coordonner les écritures concurrentes, commencer par verrouiller la demande dans les transactions de proposition puis vérifier qu’elle est toujours ouverte. A4 gérera l’acceptation et le refus explicites. A3.4 attend la confirmation du format de GET /api/propositions/demande/:id et les données de profil public de GET /api/utilisateurs/reparateurs/:id.
+
+## A3.4 et A4 — Parcours bénéficiaire
+
+- Mes demandes et le tableau de bord donnent accès aux propositions reçues et au profil public du réparateur. Les propositions retirées restent masquées.
+- Le bénéficiaire peut accepter ou refuser une proposition. Le serveur gère les changements de statut des autres propositions.
+- La réservation utilise la proposition acceptée et les disponibilités du réparateur. Les horaires sont affichés dans le fuseau Africa/Casablanca.
+- Mes rendez-vous permet d’annuler une réservation en attente ou confirmée et de replanifier une demande attribuée sans rendez-vous actif.
+- L’historique affiche les comptes rendus. Une nouvelle visite est proposée pour une intervention à revoir si la demande est encore attribuée et disponible.
+- Le thème commun, le logo, la navigation par rôle et les filtres de l’accueil ont été mis à jour.
+
+### Vérifications locales à réaliser avec B
+
+1. Ouvrir deux sessions de navigateur indépendantes. Publier une demande et recevoir deux propositions de réparateurs qualifiés.
+2. Lire les profils, refuser une proposition, accepter l’autre puis réserver un créneau futur. Vérifier le statut en attente après actualisation.
+3. Annuler puis réserver à nouveau. Faire confirmer le rendez-vous par le réparateur et vérifier le statut confirmé.
+4. Après l’intervention, faire rédiger un compte rendu à revoir. Vérifier son diagnostic dans l’historique et réserver une seconde visite. Après clôture, vérifier que la réservation disparaît pour cette demande.
+
+La création des propositions et les pages de gestion du réparateur restent à B. Pour une demande ouverte, le bouton « Proposer mon aide » envoie le réparateur vers /reparateur/mes-propositions.html?id_demande=ID (B4.2).

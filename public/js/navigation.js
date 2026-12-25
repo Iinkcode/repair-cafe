@@ -4,10 +4,12 @@
   const brand = `
     <a class="brand" href="/" aria-label="Repair Café, accueil">
       <svg viewBox="0 0 40 44" aria-hidden="true">
-        <path fill="currentColor" fill-rule="evenodd"
+        <path fill="#f34143" fill-rule="evenodd"
           d="M17 2Q20 0 23 2L37 10Q40 12 40 15V29Q40 32 37 34L23 42Q20 44 17 42L3 34Q0 32 0 29V15Q0 12 3 10ZM29 22A9 9 0 1 0 11 22A9 9 0 1 0 29 22Z"/>
+        <circle cx="20" cy="22" r="10" fill="#080809"/>
+        <path fill="#f34143" d="M22 13l-8 11h5l-1 7 8-11h-5z"/>
       </svg>
-      Repair Café
+      <span>Repair <span class="cafe">Café</span></span>
     </a>`;
 
   if (footer) {
@@ -68,7 +70,9 @@
       if (location.pathname === url) a.setAttribute("aria-current", "page");
       nav.append(a);
     }
+    lien("Explorer les demandes", "/");
     if (beneficiaire) {
+      lien("Mes rendez-vous", "/rendez-vous/mes-rendez-vous.html");
       lien("Mon espace", "/beneficiaire/dashboard.html");
       if (document.querySelector("#results")) {
         lien("Déposer une demande", "/beneficiaire/nouvelle-demande.html", "btn btn-primary");
@@ -76,7 +80,7 @@
         lien("Mes demandes", "/beneficiaire/mes-demandes.html");
       }
     } else {
-      lien("Demandes ouvertes", "/");
+      lien("Mon espace", "/reparateur/dashboard.html");
     }
     lien("Mon profil", "/profil.html");
     const logout = document.createElement("button");

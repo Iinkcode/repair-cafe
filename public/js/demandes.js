@@ -74,7 +74,10 @@ function afficherListe(lignes) {
     const meta = [d.competence, d.ville, dateCourte.format(new Date(d.date_publication))];
     info.append(bloc("h3", "", d.titre), bloc("p", "muted", meta.join(" · ")));
     const n = Number(d.nombre_propositions);
-    const compte = bloc("span", "compte", n + (n > 1 ? " propositions" : " proposition"));
+    const compte = bloc("a", "compte", n + (n > 1 ? " propositions" : " proposition"));
+    compte.href = "/beneficiaire/propositions.html?id=" + d.id_demande;
+    compte.setAttribute("aria-label", "Voir les propositions pour " + d.titre);
+    if (d.statut === "ATTRIBUEE") compte.textContent = "Réservation →";
     const statut = bloc("span", "etat " + d.statut, statutTexte[d.statut]);
     article.append(info, statut, compte);
 

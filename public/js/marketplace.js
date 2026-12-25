@@ -49,10 +49,20 @@ function ligne(demande) {
 let detailActif = 0;
 async function afficherDetail(id) {
   const numero = ++detailActif;
+  const lien = byId("proposer-aide");
+  lien.hidden = true;
+  lien.removeAttribute("href");
   ouvrir("Chargement…", "");
   try {
-    const { demande } = await api("/api/demandes/" + id);
+    const [{ demande }, user] = await Promise.all([
+      api("/api/demandes/" + id),
+      utilisateurActuel().catch(() => null)
+    ]);
     if (numero !== detailActif) return;
+    if (user?.role === "REPARATEUR" && demande.statut === "OUVERTE") {
+      lien.href = "/reparateur/mes-propositions.html?id_demande=" + encodeURIComponent(demande.id_demande);
+      lien.hidden = false;
+    }
     ouvrir(demande.titre, demande.nom_objet + " · " + demande.ville + "\n\n" + demande.description_panne);
   } catch (e) {
     if (numero === detailActif) ouvrir("Demande indisponible", e.message);
