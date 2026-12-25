@@ -57,3 +57,38 @@ Commit : 5b709fa.
 ## Prochaine étape
 
 Gestion des propositions, des disponibilités et des rendez-vous.
+## Jour 3 — Fonctionnalités métier
+
+### Travail réalisé
+
+- B3.1 : Gestion des propositions.
+- B3.2 : Gestion des disponibilités.
+- B3.3 : Gestion des rendez-vous.
+- B3.4 : Dashboard réparateur connecté à MySQL.
+- B3.5 : Gestion des comptes rendus et historique.
+
+### Tests réalisés
+
+- Création et acceptation des propositions.
+- Création et consultation des créneaux.
+- Refus des chevauchements : HTTP 409.
+- Réservation d'un rendez-vous : HTTP 201.
+- Refus des doubles réservations : HTTP 409.
+- Confirmation et consultation des rendez-vous.
+- Affichage du dashboard dans le navigateur.
+
+### Commits
+
+- 4f33251 : Propositions et disponibilités.
+- 8a1430f : Rendez-vous.
+- 6b0f154 : Dashboard réparateur.
+- 7c42a73 : Comptes rendus et historique.
+
+### Travail restant
+
+- Tests des comptes rendus.
+- Tests complémentaires des règles métier.
+- Interfaces secondaires du réparateur.
+- Collection et environnement Postman complets.
+- Intégration avec les interfaces de l'étudiant A.
+- Harmonisation graphique finale.

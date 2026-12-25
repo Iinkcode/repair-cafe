@@ -227,3 +227,15 @@ Le routeur demandes est prévu sous `/api/demandes`. A fournit le contrôleur et
 Lancer `npm.cmd run dev` puis, dans un autre terminal à la racine du projet, `node --test tests/marketplace.test.js`. Les cinq tests sont en lecture seule et supposent les demandes et propositions initiales de 02_seed.sql. Les comptes supplémentaires créés à l’inscription ne changent pas ces résultats. Si les demandes ont évolué, ajuster les résultats attendus sans réimporter le jeu de données.
 
 La démonstration peut partir des 14 demandes ouvertes. Choisir Rabat et l’urgence Urgente donne quatre demandes. Rechercher ensuite « ecran » donne une demande et deux propositions. Réinitialiser puis passer à la deuxième page donne cinq demandes.
+## Dashboard réparateur
+
+GET /api/reparateurs/dashboard
+
+- Accès : REPARATEUR connecté.
+- Body : aucun.
+- Réponse : data.dashboard.
+- Champs : id_reparateur, nom, prenom,
+  nombre_competences, propositions_en_attente,
+  propositions_acceptees, rendez_vous_actifs,
+  interventions_terminees.
+- Statuts HTTP : 200, 401, 403, 404, 500.
