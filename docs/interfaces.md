@@ -212,3 +212,18 @@ Appliquer tous les critères ensemble aux seules demandes OUVERTES. Pour le tri 
 3. Soumettre deux propositions distinctes, en accepter une et vérifier la disparition de la demande du catalogue.
 4. Réserver un créneau et vérifier qu’une seconde réservation active est refusée. Annuler puis vérifier que le créneau redevient disponible.
 5. Confirmer une intervention, rédiger un rapport A_REVOIR puis réserver un autre créneau. Vérifier que les deux rendez-vous restent visibles et que REPARE clôt la demande.
+
+## Intégration A2.3 et A2.4 — lecture des demandes
+
+Le routeur demandes est prévu sous `/api/demandes`. A fournit le contrôleur et les routes. Une seule ligne dans server.js raccorde le routeur, à coordonner avec B. Les écritures seront ajoutées au jour 3.
+
+- `GET /api/demandes` retourne uniquement les demandes ouvertes. Le serveur applique les filtres à la liste et au total avant de découper les pages. Le filtre ville attend le nom complet. Les suggestions de villes proviennent des pages déjà consultées.
+- `GET /api/demandes/mes-demandes` retourne tous les statuts du bénéficiaire connecté. Le middleware de B vérifie le rôle.
+- `GET /api/demandes/:id` accepte les demandes ouvertes, celles du bénéficiaire propriétaire et celles attribuées au réparateur dont la proposition a été acceptée. Une demande inaccessible ou absente donne une réponse 404.
+- La recherche porte sur le titre, le nom de l’objet et la description. Le tri est limité aux trois valeurs du contrat. Les heures de début et de fin de journée au Maroc sont converties en UTC pour la comparaison avec les dates MySQL.
+
+### Contrôle local avant le jour 3
+
+Lancer `npm.cmd run dev` puis, dans un autre terminal à la racine du projet, `node --test tests/marketplace.test.js`. Les cinq tests sont en lecture seule et supposent les demandes et propositions initiales de 02_seed.sql. Les comptes supplémentaires créés à l’inscription ne changent pas ces résultats. Si les demandes ont évolué, ajuster les résultats attendus sans réimporter le jeu de données.
+
+La démonstration peut partir des 14 demandes ouvertes. Choisir Rabat et l’urgence Urgente donne quatre demandes. Rechercher ensuite « ecran » donne une demande et deux propositions. Réinitialiser puis passer à la deuxième page donne cinq demandes.

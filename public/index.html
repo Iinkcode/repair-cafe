@@ -23,7 +23,8 @@
       <label class="location">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         <span class="sr-only">Ville</span>
-        <select id="ville"><option value="">Toutes les villes</option></select>
+        <input id="ville" type="search" list="villes" placeholder="Toutes les villes" maxlength="100">
+        <datalist id="villes"></datalist>
       </label>
       <button class="btn btn-primary">Rechercher</button>
     </form>
@@ -32,6 +33,7 @@
         <details id="filters" open>
           <summary>Filtres</summary>
           <div class="options">
+            <p class="muted" id="erreur-catalogue" role="status" hidden></p>
             <label>Catégorie<select class="field" id="categorie"><option value="">Toutes les catégories</option></select></label>
             <label>Urgence<select class="field" id="urgence">
               <option value="">Toutes les urgences</option>
@@ -40,6 +42,7 @@
               <option value="FAIBLE">Faible</option>
             </select></label>
             <label>Publié le<input class="field" type="date" id="date"></label>
+            <label id="filtre-perso" hidden><input type="checkbox" id="mes-competences"> Mes compétences</label>
             <button type="button" id="reset">Réinitialiser les filtres</button>
           </div>
         </details>
@@ -54,8 +57,9 @@
           </select>
         </div>
         <div id="results"></div>
+        <button type="button" class="btn btn-secondary" hidden id="retry">Réessayer</button>
         <nav id="pages" aria-label="Pages de résultats"></nav>
-        <p class="demo-note muted">Aperçu local · Données fictives</p>
+
       </section>
     </div>
     <noscript>Activez JavaScript pour consulter les demandes.</noscript>
