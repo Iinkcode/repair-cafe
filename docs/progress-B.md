@@ -92,3 +92,43 @@ Gestion des propositions, des disponibilités et des rendez-vous.
 - Collection et environnement Postman complets.
 - Intégration avec les interfaces de l'étudiant A.
 - Harmonisation graphique finale.
+## Jour 4 — Interfaces du réparateur
+
+### Fonctionnalités réalisées
+
+- B4.1 : Gestion des compétences.
+- B4.2 : Gestion des propositions.
+- B4.3 : Gestion des disponibilités.
+- B4.4 : Gestion des rendez-vous et comptes rendus.
+- Consultation de l'historique des interventions.
+- Intégration du thème noir et rouge.
+
+### Validation
+
+- Ajout et retrait des compétences.
+- Consultation des propositions.
+- Création et suppression des créneaux.
+- Validation des dates des créneaux.
+- Affichage des rendez-vous.
+- Affichage du formulaire de compte rendu.
+
+### Commits
+
+- 4519095 : Interface des compétences.
+- 3772b09 : Interface des propositions.
+- 4e523e1 : Interface des disponibilités.
+- 94a4d13 : Interfaces des rendez-vous et rapports.
+
+### Synchronisation
+
+- PR 10 de l'étudiant A intégrée sans conflit.
+- Séparation des interfaces bénéficiaire et réparateur.
+
+### Travail restant
+
+- Validation complète de la soumission des propositions.
+- Tests de confirmation et de refus depuis l'interface.
+- Enregistrement et consultation des comptes rendus.
+- Tests d'intégration complets.
+- Collection et environnement Postman.
+- Documentation finale et démonstration.
