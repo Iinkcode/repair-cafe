@@ -54,6 +54,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/utilisateurs", utilisateursRoutes);
 app.use("/api/competences", competencesRoutes);
 app.use("/api/demandes", require("./routes/demandes.routes"));
+app.use("/api/propositions", require("./routes/propositions.routes"));
+app.use("/api/creneaux", require("./routes/creneaux.routes"));
 app.get("/api/health", (req, res) => {
     res.json({
         success: true,
