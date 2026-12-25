@@ -144,3 +144,20 @@
 #suivi .CONFIRME, #suivi .ACCEPTEE { color: #8cddb4; }
 #suivi .creneau { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 14px; }
 #suivi .ligne { margin: 0; }
+
+.priorites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.priorites > div { border-left: 3px solid var(--primary); padding-left: 16px; overflow-wrap: anywhere; }
+.priorites h2 { font-size: 19px; }
+.priorites p { color: var(--muted); margin: 8px 0; }
+.priorites a, .compte { display: inline-flex; align-items: center; min-height: 44px; }
+#suivi article > .btn { justify-self: start; }
+#suivi summary, .detail summary { max-width: 100%; padding-block: 10px; }
+#suivi article, .annonce, .edition, #erreur { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .priorites { grid-template-columns: minmax(0, 1fr); }
+  .raccourcis { gap: 4px 16px; }
+  .raccourcis a { padding-block: 10px; }
+  #suivi .actions, #suivi .creneau .btn, #suivi article > .btn { width: 100%; }
+  #suivi .actions .btn { flex: 1 1 120px; }
+  .annonce .actions { flex-wrap: wrap; }
+}

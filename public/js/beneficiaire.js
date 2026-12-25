@@ -97,6 +97,16 @@ async function initialiserEspace() {
     }
   } catch (e) {
     erreurEspace(e);
+    if (e.status !== 401) {
+      const retour = document.createElement("a");
+      retour.href = page === "profil" ? "/" : mesDemandesUrl;
+      retour.textContent = page === "profil" ? "Retour à l’accueil" : "Mes demandes";
+      const relancer = document.createElement("button");
+      relancer.className = "btn btn-secondary";
+      relancer.textContent = "Réessayer";
+      relancer.onclick = () => location.reload();
+      element("erreur").append(" ", relancer, " ", retour);
+    }
   } finally {
     element("chargement").hidden = true;
   }

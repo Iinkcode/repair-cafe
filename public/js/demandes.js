@@ -19,6 +19,52 @@ function bloc(balise, classe, texte) {
   return noeud;
 }
 
+function propositionsEnAttente(demandes) {
+  // Pour une demande ouverte, le compteur exclut les refus et les retraits.
+  const ouvertes = demandes.filter(d => d.statut === "OUVERTE" && Number(d.nombre_propositions) > 0);
+  const total = ouvertes.reduce((n, d) => n + Number(d.nombre_propositions), 0);
+  return { total, ouvertes };
+}
+
+function prochainRendezVous(rendezVous, maintenant = Date.now()) {
+  return rendezVous.filter(r => ["EN_ATTENTE", "CONFIRME"].includes(r.statut)
+    && Date.parse(r.date_debut) >= maintenant)
+    .sort((a, b) => Date.parse(a.date_debut) - Date.parse(b.date_debut))[0];
+}
+
+async function afficherPriorites(demandes) {
+  const { total, ouvertes } = propositionsEnAttente(demandes);
+  element("attente").textContent = total
+    ? total + (total === 1 ? " proposition à examiner" : " propositions à examiner")
+    : "Vous êtes à jour.";
+  const lien = element("examiner");
+  lien.hidden = !total;
+  if (ouvertes.length === 1) {
+    lien.href = "/beneficiaire/propositions.html?id=" + ouvertes[0].id_demande;
+  } else if (ouvertes.length > 1) {
+    lien.href = mesDemandesUrl + "?statut=OUVERTE";
+    lien.textContent = "Voir les demandes ouvertes →";
+  }
+
+  const zone = element("prochain");
+  try {
+    const { rendez_vous } = await api("/api/rendez-vous");
+    const rdv = prochainRendezVous(rendez_vous);
+    if (!rdv) {
+      zone.textContent = "Aucun rendez-vous à venir.";
+      return;
+    }
+    const date = new Date(rdv.date_debut).toLocaleString("fr-FR", {
+      timeZone: "Africa/Casablanca", dateStyle: "medium", timeStyle: "short"
+    });
+    zone.textContent = rdv.titre + " · " + date + " (Maroc) · " +
+      (rdv.statut === "CONFIRME" ? "Confirmé" : "En attente de confirmation");
+  } catch (e) {
+    if (e.status === 401) return location.replace("/connexion.html");
+    zone.textContent = "Agenda temporairement indisponible.";
+  }
+}
+
 async function chargerDemandes(user) {
   const { demandes } = await api("/api/demandes/mes-demandes");
   if (page === "tableau") {
@@ -27,6 +73,7 @@ async function chargerDemandes(user) {
     element("suivi").textContent = demandes.filter(d => correspond(d, "suivi")).length;
     element("cloturees").textContent = demandes.filter(d => correspond(d, "CLOTUREE")).length;
     afficherListe(demandes.slice(0, 4));
+    afficherPriorites(demandes);
     return;
   }
 
