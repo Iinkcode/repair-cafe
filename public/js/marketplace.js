@@ -151,12 +151,14 @@ async function afficher(page = 1, retourEnHaut = false) {
       resultats.append(texte);
     }
     pagination(data.total, data.page, data.limit);
+    byId("retry").onclick = null;
     if (retourEnHaut) resultats.querySelector("button")?.focus();
   } catch (e) {
     if (numero !== derniereRequete) return;
     compteur.textContent = "Chargement impossible";
     resultats.textContent = e.message;
     byId("retry").hidden = false;
+    byId("retry").onclick = () => afficher(page);
     pagination(0, 1, 9);
   } finally {
     if (numero === derniereRequete) resultats.setAttribute("aria-busy", "false");
@@ -187,7 +189,6 @@ byId("reset").addEventListener("click", () => {
   byId("mes-competences").checked = false;
   afficher();
 });
-byId("retry").addEventListener("click", () => afficher());
 byId("mes-competences").checked = false;
 utilisateurActuel().then(user => {
   byId("filtre-perso").hidden = user?.role !== "REPARATEUR";

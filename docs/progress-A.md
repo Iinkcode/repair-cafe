@@ -148,3 +148,13 @@ A3.1 à A3.3 sur feature/beneficiary ajoutent les trois écritures de demandes e
 4. Après l’intervention, faire rédiger un compte rendu à revoir. Vérifier son diagnostic dans l’historique et réserver une seconde visite. Après clôture, vérifier que la réservation disparaît pour cette demande.
 
 La création des propositions et les pages de gestion du réparateur restent à B. Pour une demande ouverte, le bouton « Proposer mon aide » envoie le réparateur vers /reparateur/mes-propositions.html?id_demande=ID (B4.2).
+
+## A5 — Finalisation
+
+- Adaptation des listes, formulaires et fenêtres de détail aux petits écrans.
+- Ajout des propositions en attente et du prochain rendez-vous au tableau de bord. Une erreur de l’agenda laisse les demandes accessibles.
+- Conservation de la page de résultats lors d’une nouvelle tentative et confirmation visible après réservation.
+- Tests Node et vérification HTTP locale en lecture seule. Voir [Installation](installation.md).
+- [Scénario de démonstration](demonstration.md) et [règles métier](business-rules.md).
+
+La validation des deux interfaces ensemble, le contrôle visuel sur navigateur, la vidéo et la vérification du dépôt après fusion restent à effectuer.

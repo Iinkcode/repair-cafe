@@ -102,6 +102,10 @@
     nav.append(logout);
   }
 
+  nav.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+
   async function actualiser() {
     visiteur();
     if (typeof utilisateurActuel !== "function") return;

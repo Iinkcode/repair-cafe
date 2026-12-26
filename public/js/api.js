@@ -17,7 +17,10 @@ async function api(url, method = "GET", data) {
   }
   const result = await response.json().catch(() => null);
   if (!response.ok || result?.success !== true) {
-    const error = new Error(result?.message || "Réponse inattendue du serveur.");
+    const message = response.status >= 500
+      ? "Le serveur rencontre un problème. Réessayez dans un instant."
+      : "Réponse inattendue du serveur.";
+    const error = new Error(result?.message || message);
     error.status = response.status;
     throw error;
   }

@@ -52,14 +52,15 @@
       el("erreur").textContent = "";
       try {
         await api(url, body ? "POST" : "PATCH", body);
-        if (body) return location.replace(agenda);
+        if (body) return location.replace(agenda + "?ok=reservation");
         el("message").textContent = message;
         await charger();
-        el("message").focus();
+        if (el("erreur").textContent) el("erreur").focus();
+        else el("message").focus();
       } catch (e) {
         if (e.status === 401) return location.replace("/connexion.html");
         await charger();
-        el("erreur").textContent = e.message;
+        el("erreur").textContent = [e.message, el("erreur").textContent].filter(Boolean).join(" ");
         el("erreur").focus();
       } finally {
         enCours = false;
@@ -181,6 +182,10 @@
     const [{ rendez_vous }, { demandes }] = await Promise.all([
       api("/api/rendez-vous"), api("/api/demandes/mes-demandes")
     ]);
+    if (!historique && params.get("ok") === "reservation") {
+      el("message").textContent = "Réservation envoyée. Le réparateur doit encore confirmer le rendez-vous.";
+      history.replaceState(null, "", agenda);
+    }
     const disponibles = new Set(demandes.filter(d => d.statut === "ATTRIBUEE").map(d => d.id_demande));
     const actifs = rendez_vous.filter(actif);
     for (const r of actifs) disponibles.delete(r.id_demande);

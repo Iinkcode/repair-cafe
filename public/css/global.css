@@ -104,3 +104,14 @@ dialog p { margin-block: 16px 24px; color: var(--muted); white-space: pre-line; 
   .site-nav a:not(.btn) { padding: 12px 0; }
   .footer-line { min-height: 80px; gap: 12px; flex-wrap: wrap; padding-block: 16px; }
 }
+
+#nav-error:not(:empty) { color: #ff999e; padding-block: 12px; overflow-wrap: anywhere; }
+.site-nav, .footer-line { flex-wrap: wrap; }
+dialog { max-height: 86dvh; overflow-y: auto; overflow-wrap: anywhere; }
+dialog form[method="dialog"] { display: flex; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .brand { font-size: 20px; gap: 6px; }
+  .nav-toggle { padding-inline: 10px; }
+  dialog { padding: 20px; }
+  dialog form[method="dialog"] .btn { flex: 1 1 auto; }
+}
