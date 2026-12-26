@@ -132,3 +132,39 @@ Gestion des propositions, des disponibilités et des rendez-vous.
 - Tests d'intégration complets.
 - Collection et environnement Postman.
 - Documentation finale et démonstration.
+
+## Jour 5 — Validation et finalisation
+
+### B5.1 — Validation manuelle
+
+- [x] Parcours réparateur et bénéficiaire.
+- [x] Réservation et confirmation.
+- [x] Compte rendu A_REVOIR.
+- [x] Nouvelle intervention.
+- [x] Compte rendu REPARE.
+- [x] Clôture de la demande.
+- [x] Conservation de l'historique.
+
+### B5.2 — Validation automatisée
+
+- [x] Collection Postman complète.
+- [x] Environnement Postman local.
+- [x] Exécution de 94 tests.
+- [x] 94 tests réussis, aucun échec.
+- [x] Export et versionnement de la collection.
+
+### B5.3 — Modélisation
+
+- [x] Modèle conceptuel de données.
+- [x] Modèle logique de données.
+- [x] Documentation des contraintes.
+- [x] Architecture technique.
+
+### B5.4 — Finalisation
+
+- [x] Rapport de validation.
+- [x] Synchronisation avec les modifications de A.
+- [x] Documentation du travail de B.
+
+Bilan : les fonctionnalités attribuées à B sont
+implémentées et les scénarios testés sont validés.
