@@ -43,7 +43,7 @@ Conserver le fichier .env à la racine du projet et hors de Git. Renseigner les 
 | DB_USER | repair_app |
 | DB_PASSWORD | Mot de passe local du compte MySQL |
 | SESSION_SECRET | Valeur aléatoire générée une fois |
-| DB_SSL_CA | Chemin absolu lisible du certificat public de l’autorité MySQL, par exemple C:/Users/Amine/certs/ca.pem |
+| DB_SSL_CA | Chemin absolu lisible du certificat public de l’autorité MySQL, par exemple C:/certs/ca.pem |
 
 Pour produire la valeur de SESSION_SECRET, exécuter la commande suivante puis copier le résultat dans le fichier local.
 
@@ -73,6 +73,6 @@ node --test tests/beneficiaire-j5.test.js
 node --env-file=.env tests/verification-locale-j5.cjs
 ```
 
-Les tests du jour 5 fonctionnent même si le nombre de demandes a changé. Les anciens tests de marketplace supposent le jeu de données initial. Ne pas réimporter la base d’un projet en cours pour les faire passer.
+Ces deux vérifications fonctionnent quel que soit le nombre de demandes. Le fichier `tests/marketplace.test.js` suppose en revanche que la base contient encore les 14 demandes ouvertes du jeu initial. Utiliser une base de test séparée pour reproduire ce scénario.
 
 Voir aussi [les contrats de l’API](interfaces.md), [les règles métier](business-rules.md) et [le scénario de démonstration](demonstration.md).
