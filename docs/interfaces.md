@@ -1,29 +1,25 @@
 # Repair Café — Contrat des interfaces
 
-**Version 0.1 proposée pour la session A1.2.** Ce document décrit les échanges prévus entre le navigateur et Express. Il ne garantit pas que les routes soient déjà disponibles. A gère les six routes des demandes. B gère les autres modules et le raccordement dans Express.
+Ce document décrit les échanges entre le navigateur et le serveur Express. Les exemples de réponse utilisent des données fictives.
 
-## Décisions à valider ensemble
+## Fonctionnement des interfaces
 
-Les chemins, les méthodes, les deux rôles, les statuts, la session et la réponse de la place de marché viennent du cahier des charges. Les détails suivants sont proposés pour permettre le développement en parallèle.
-
-| Sujet | Convention proposée |
+| Sujet | Convention |
 | --- | --- |
 | Inscription | Après la création, le navigateur ouvre la page de connexion. Seul le login ouvre une session. |
 | Session anonyme | GET /api/auth/me répond 200 avec `{"utilisateur":null}` dans data. Une route protégée répond 401. |
-| Dates | L’API échange des dates ISO 8601 en UTC. L’interface les affiche dans le fuseau Africa/Casablanca. Les filtres par jour utilisent le jour civil au Maroc. |
+| Dates | L’API échange des dates ISO 8601 en UTC. Le parcours bénéficiaire utilise Africa/Casablanca. Pour les disponibilités, le réparateur saisit les heures locales de son navigateur. Les filtres par jour utilisent le jour civil au Maroc. |
 | Profil | L’expérience est un nombre entier d’années. Le téléphone est une chaîne pour préserver le zéro initial. |
 | Demandes | Seule une demande OUVERTE peut être modifiée ou annulée. Bloquer le changement de compétence si des propositions sont en attente. |
 | Compteur | Compter les propositions EN_ATTENTE ou ACCEPTEE. |
 | Pagination | Les listes autres que la place de marché ne sont pas paginées dans la première version. |
 | Illustrations | Le navigateur choisit une illustration par compétence. Aucun envoi de photo ni colonne supplémentaire. |
 
-Les autres détails de champs et de réponses ci-dessous servent de proposition commune. Si un module est déjà codé différemment, convenir du format avec son responsable avant de modifier son code ou cette référence.
-
 ## Conventions communes
 
 Le navigateur utilise des chemins relatifs comme `/api/demandes`. Le serveur local est `http://localhost:3000`. Les corps sont envoyés en JSON avec le type `application/json`. La session passe par le cookie de même origine. Le serveur déduit l’identité de la session et contrôle le rôle, la propriété de chaque ressource et son état.
 
-Réponse réussie de GET /api/health, seule route technique du démarrage initial.
+Exemple de réponse de `GET /api/health`
 
 ```json
 {"success":true,"message":"Serveur Repair Café opérationnel","data":{"status":"OK"}}
@@ -213,20 +209,19 @@ Appliquer tous les critères ensemble aux seules demandes OUVERTES. Pour le tri 
 4. Réserver un créneau et vérifier qu’une seconde réservation active est refusée. Annuler puis vérifier que le créneau redevient disponible.
 5. Confirmer une intervention, rédiger un rapport A_REVOIR puis réserver un autre créneau. Vérifier que les deux rendez-vous restent visibles et que REPARE clôt la demande.
 
-## Intégration A2.3 et A2.4 — lecture des demandes
+## Consultation et gestion des demandes
 
-Le routeur demandes est prévu sous `/api/demandes`. A fournit le contrôleur et les routes. Une seule ligne dans server.js raccorde le routeur, à coordonner avec B. Les écritures seront ajoutées au jour 3.
+Le serveur monte le routeur de `routes/demandes.routes.js` sous `/api/demandes`. Le bénéficiaire peut créer, modifier et annuler ses propres demandes dans les conditions décrites dans les [règles métier](business-rules.md).
 
 - `GET /api/demandes` retourne uniquement les demandes ouvertes. Le serveur applique les filtres à la liste et au total avant de découper les pages. Le filtre ville attend le nom complet. Les suggestions de villes proviennent des pages déjà consultées.
 - `GET /api/demandes/mes-demandes` retourne tous les statuts du bénéficiaire connecté. Le middleware de B vérifie le rôle.
 - `GET /api/demandes/:id` accepte les demandes ouvertes, celles du bénéficiaire propriétaire et celles attribuées au réparateur dont la proposition a été acceptée. Une demande inaccessible ou absente donne une réponse 404.
 - La recherche porte sur le titre, le nom de l’objet et la description. Le tri est limité aux trois valeurs du contrat. Les heures de début et de fin de journée au Maroc sont converties en UTC pour la comparaison avec les dates MySQL.
 
-### Contrôle local avant le jour 3
+### Contrôle local du catalogue
 
-Lancer `npm.cmd run dev` puis, dans un autre terminal à la racine du projet, `node --test tests/marketplace.test.js`. Les cinq tests sont en lecture seule et supposent les demandes et propositions initiales de 02_seed.sql. Les comptes supplémentaires créés à l’inscription ne changent pas ces résultats. Si les demandes ont évolué, ajuster les résultats attendus sans réimporter le jeu de données.
+Sur une base de test contenant uniquement les données initiales, démarrer le serveur sur le port 3000 puis lancer `node --test tests/marketplace.test.js` dans un second terminal. Ces tests supposent notamment 14 demandes ouvertes. Si les données ont changé, utiliser la [vérification locale en lecture seule](installation.md) pour contrôler l’API sans réinitialiser la base.
 
-La démonstration peut partir des 14 demandes ouvertes. Choisir Rabat et l’urgence Urgente donne quatre demandes. Rechercher ensuite « ecran » donne une demande et deux propositions. Réinitialiser puis passer à la deuxième page donne cinq demandes.
 ## Dashboard réparateur
 
 GET /api/reparateurs/dashboard
