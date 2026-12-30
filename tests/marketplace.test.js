@@ -12,7 +12,7 @@ async function get(chemin, statut = 200) {
     return resultat.data;
 }
 
-test("Accueil et pagination avec les données initiales de B", async () => {
+test("Accueil et pagination avec les données initiales", async () => {
     const a = await get("");
     const b = await get("?page=2");
     assert.equal(a.total, 14);
